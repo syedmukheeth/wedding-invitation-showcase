@@ -20,8 +20,8 @@ export const tiers: Tier[] = [
   {
     id: "silver",
     name: "Silver",
-    inr: "₹2,999",
-    usd: "$99",
+    inr: "₹4,999",
+    usd: "$129",
     forWhom: "One beautiful invite for everyone on your list.",
     features: [
       "Any one of the four designs",
@@ -34,8 +34,8 @@ export const tiers: Tier[] = [
   {
     id: "gold",
     name: "Gold",
-    inr: "₹7,999",
-    usd: "$199",
+    inr: "₹9,999",
+    usd: "$249",
     recommended: true,
     forWhom: "For inviting every guest by name.",
     builds: "Everything in Silver, plus",
@@ -52,8 +52,8 @@ export const tiers: Tier[] = [
   {
     id: "royal",
     name: "Royal",
-    inr: "₹24,999",
-    usd: "$499",
+    inr: "₹29,999",
+    usd: "$599",
     from: true,
     forWhom: "An invite designed for your wedding alone.",
     builds: "Everything in Gold, plus",

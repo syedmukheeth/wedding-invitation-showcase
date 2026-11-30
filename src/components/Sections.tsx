@@ -40,7 +40,7 @@ export function Hero() {
             Wedding invitations that open like <em>doors.</em>
           </h1>
           <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-ink-2">
-            Cinematic invitation websites for Hindu, Muslim, Christian and Telugu weddings. Delivered in 48 hours, from ₹2,999.
+            Cinematic invitation websites for Hindu, Muslim, Christian and Telugu weddings. Delivered in 48 hours, from ₹4,999.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             {whatsappLink("x") ? (

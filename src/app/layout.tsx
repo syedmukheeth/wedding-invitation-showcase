@@ -8,7 +8,7 @@ const hanken = Hanken_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--fo
 
 const title = `Digital Wedding Invitation Websites in India | ${brand.name}`;
 const description =
-  "Cinematic wedding invitation websites for Hindu, Muslim, Christian and Telugu weddings. Personal guest links. Delivered in 48 hours, from ₹2,999.";
+  "Cinematic wedding invitation websites for Hindu, Muslim, Christian and Telugu weddings. Personal guest links. Delivered in 48 hours, from ₹4,999.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
