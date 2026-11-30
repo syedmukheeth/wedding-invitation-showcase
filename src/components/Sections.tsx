@@ -53,7 +53,7 @@ export function Hero() {
             )}
           </div>
         </div>
-        <ul className="strip -mx-5 flex snap-x gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0 lg:items-end lg:overflow-visible">
+        <ul className="strip -mx-5 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0 lg:items-end lg:overflow-visible">
           {designs.map((d, i) => (
             <li key={d.slug} className="rise w-[150px] shrink-0 snap-start sm:w-[170px] lg:w-auto lg:flex-1" style={{ ["--i" as string]: i }}>
               <a href={`#${d.slug}`} className="block" style={{ marginTop: i % 2 ? 28 : 0 }}>
@@ -207,8 +207,8 @@ export function Faq() {
 export function FinalCta() {
   return (
     <section className="relative isolate overflow-hidden px-5 py-28 md:px-8">
-      <Pic base="/photos/band-jasmine" alt="" w={1600} h={1067} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-35" />
-      <div className="absolute inset-0 -z-10 bg-bg/60" />
+      <Pic base="/photos/band-jasmine" alt="" w={1600} h={1067} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-60" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-bg/85 to-bg/30" />
       <div className="mx-auto max-w-[1200px]">
         <h2 className="max-w-[16ch] font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.05] tracking-tight">Tell us your wedding date.</h2>
         <p className="mt-4 max-w-[52ch] text-lg text-ink-2">Message us the date, your city and your tradition. We reply with a design and a price.</p>
