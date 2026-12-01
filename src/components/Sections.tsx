@@ -227,6 +227,7 @@ export function Footer() {
         <div>
           <p className="flex items-center gap-2 font-display text-2xl"><Logo /> {brand.name}</p>
           <p className="mt-2 text-ink-3">{brand.tagline}</p>
+          <p className="mt-4 text-ink-2">Wedding websites, made for each guest.</p>
           <p className="mt-4 flex items-center gap-2 text-ink-2">
             <InstagramLogo size={20} aria-hidden />
             {brand.instagram.confirmed ? <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="underline">@{brand.instagram.handle}</a> : <span>Instagram, coming soon</span>}

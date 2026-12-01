@@ -1,5 +1,5 @@
 /**
- * The brand in one place. "Darwaza" is a working name (shortlist in the workspace docs/BRAND.md):
+ * The studio in one place. The same name, logo, tagline and footer appear on every invitation site:
  * renaming the business is a change to this file only.
  */
 type Brand = {
@@ -12,10 +12,10 @@ type Brand = {
 };
 
 export const brand: Brand = {
-  name: "Darwaza",
+  name: "Sampeer Studio",
   tagline: "Every celebration begins at the door.",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "",
-  instagram: { handle: "darwaza.invites", confirmed: false },
+  instagram: { handle: "sampeer.studio", confirmed: false },
 };
 
 export const instagramUrl = `https://www.instagram.com/${brand.instagram.handle}/`;

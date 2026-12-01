@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Darwaza showcase. One theme (night graphite), one accent (antique gold). No glows, no gradient text. */
+/* Sampeer Studio showcase. One theme (night graphite), one accent (antique gold). No glows, no gradient text. */
 @theme inline {
   --color-bg: #11100e;
   --color-bg-2: #181613;
