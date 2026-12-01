@@ -35,9 +35,9 @@ export function Worlds({ designs }: { designs: Design[] }) {
 
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
           {designs.map((d) => {
-            const choose = whatsappLink(messages.tier(`${d.name} design`));
+            const choose = whatsappLink(messages.design(d.name));
             return (
-              <article key={d.slug} id={d.slug} className="reveal relative overflow-hidden rounded-3xl border border-line p-6 md:p-8" style={{ background: d.panel.tint }}>
+              <article key={d.slug} id={d.slug} className="on-dark reveal relative overflow-hidden rounded-3xl border border-line p-6 md:p-8" style={{ background: d.panel.tint }}>
                 <div className="grid items-center gap-8 sm:grid-cols-[auto_1fr]">
                   <div className="relative mx-auto h-[420px] w-[270px] shrink-0">
                     <Pic base={`/photos/panel-${d.panel.photo}`} alt="" w={640} h={800} className="arch absolute inset-0 h-full w-full object-cover opacity-70" />
@@ -52,7 +52,7 @@ export function Worlds({ designs }: { designs: Design[] }) {
                     <p className="mt-4 leading-relaxed text-ink-2">{d.story}</p>
                     <p className="mt-3 flex items-center gap-2 text-sm text-ink-3"><Translate size={18} aria-hidden />{d.languages}</p>
                     <div className="mt-6 flex flex-wrap gap-3">
-                      <a href={demoHref(d.url, name)} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
+                      <a href={demoHref(d.url, name)} target="_blank" rel="noopener noreferrer" className="btn btn-accent">
                         Open live demo <ArrowUpRight size={18} aria-hidden />
                       </a>
                       {choose && (

@@ -1,6 +1,6 @@
 # Wedding Invitation Showcase: sales page
 
-The link-in-bio page for the business. It shows the four live sample invitations in phone frames, how ordering works, what every invite includes, pricing, an FAQ and WhatsApp buttons. Unlike the invites, this page is indexed for search.
+The link-in-bio page for the business. It shows the four live sample invitations in phone frames, how ordering works, what every invite includes, an FAQ and WhatsApp buttons. Unlike the invites, this page is indexed for search.
 
 - **Repo:** `syedmukheeth/wedding-invitation-showcase`
 - **Vercel project:** `wedding-invitation-showcase` (a push to `main` deploys)
@@ -12,7 +12,6 @@ The link-in-bio page for the business. It shows the four live sample invitations
 | Brand name (working name "Darwaza") | `src/config/brand.ts` |
 | WhatsApp number | `src/config/brand.ts`, or the `NEXT_PUBLIC_WHATSAPP` env var on Vercel. Digits with country code. Every WhatsApp button stays hidden until it is set. |
 | Instagram handle | `src/config/brand.ts`. Shown as "coming soon" until `confirmed: true`. |
-| Prices, add-ons, terms, launch offer | `src/content/pricing.ts` (copied from `docs/BUSINESS-PLAN.md`). Set `launchOffer.active` to `false` once the first 10 weddings are booked. |
 | Design copy and FAQ | `src/content/designs.ts`, `src/content/faq.ts` |
 
 Ritual names on the page (pheras, Nikah, thera, Jeelakarra Bellam, talambralu) are copied from the four sites' READMEs. Get a native-speaker proofread before launch.

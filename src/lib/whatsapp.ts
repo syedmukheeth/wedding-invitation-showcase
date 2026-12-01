@@ -11,5 +11,5 @@ const askFor = "\nWedding date: \nCity: \nTradition: ";
 
 export const messages = {
   general: `Hi ${brand.name}, we would like a wedding invitation website.${askFor}`,
-  tier: (tier: string) => `Hi ${brand.name}, we would like the ${tier} invite.${askFor}`,
+  design: (name: string) => `Hi ${brand.name}, we would like the ${name} design.${askFor}`,
 };

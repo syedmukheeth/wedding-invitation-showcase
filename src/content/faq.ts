@@ -6,7 +6,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Can each guest see their own name?",
-    a: "Yes, with Gold and Royal. Send us your guest list, names only, and we make a link for each guest or family, with a WhatsApp message ready to send. We never need anyone's phone number.",
+    a: "Yes, when you choose personal guest links. Send us your guest list, names only, and we make a link for each guest or family, with a WhatsApp message ready to send. We never need anyone's phone number.",
   },
   {
     q: "Who writes the religious lines?",
@@ -14,7 +14,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Can the design be changed for our wedding?",
-    a: "Every name, date, venue, photo and line of text is yours. Silver and Gold use one of the four designs; Royal gets an opening and a scroll scene designed for your wedding alone.",
+    a: "Every name, date, venue, photo and line of text is yours. You can keep one of the four designs as it is, or ask for an opening and a scroll scene designed for your wedding alone.",
   },
   {
     q: "Will it work on our parents' phones?",
@@ -30,7 +30,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "We live abroad. Will it work for our guests?",
-    a: "Yes. Coastal Editorial shows every ceremony in India time and in each guest's own time zone, and prices for couples abroad are in US dollars.",
+    a: "Yes. Coastal Editorial shows every ceremony in India time and in each guest's own time zone, and couples abroad can pay in US dollars.",
   },
   {
     q: "How long does the invite stay online?",
