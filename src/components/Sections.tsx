@@ -1,8 +1,8 @@
-import { ArrowDown, CalendarPlus, ChatCircleText, ListChecks, MapPin, Plus, Scroll, ShareNetwork, Timer, InstagramLogo, DeviceMobile } from "@phosphor-icons/react/dist/ssr";
-import { brand, instagramUrl, siteUrl } from "@/config/brand";
+import { ArrowDown, ArrowUpRight, CalendarPlus, ChatCircleText, EnvelopeSimple, Globe, ListChecks, MapPin, Plus, Scroll, ShareNetwork, Timer, InstagramLogo, DeviceMobile, LinkedinLogo, Lightning } from "@phosphor-icons/react/dist/ssr";
+import { brand, founderLinks, instagramUrl, siteUrl, studioLinks, type StudioLink } from "@/config/brand";
 import { designs } from "@/content/designs";
 import { faq } from "@/content/faq";
-import { messages, whatsappLink } from "@/lib/whatsapp";
+import { mailtoLink, messages, whatsappLink } from "@/lib/whatsapp";
 import { Logo, Pic, WhatsAppButton } from "./ui";
 
 export function Nav() {
@@ -160,10 +160,53 @@ export function FinalCta() {
         <h2 className="max-w-[16ch] font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.05] tracking-tight">Tell us your wedding date.</h2>
         <p className="mt-4 max-w-[52ch] text-lg text-ink-2">Message us the date, your city and your tradition. We reply with a design and a price.</p>
         <div className="mt-7 flex flex-wrap gap-3">
-          {whatsappLink("x") ? <WhatsAppButton message={messages.general} /> : <a href="#designs" className="btn btn-accent">See the four designs</a>}
+          {whatsappLink("x") ? (
+            <WhatsAppButton message={messages.general} />
+          ) : (
+            <>
+              <a href={mailtoLink(messages.general)} className="btn btn-accent"><EnvelopeSimple size={20} aria-hidden />Email us</a>
+              <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line"><InstagramLogo size={20} aria-hidden />Message on Instagram</a>
+            </>
+          )}
         </div>
       </div>
     </section>
+  );
+}
+
+const linkIcons: Record<StudioLink["icon"], typeof Globe> = {
+  instagram: InstagramLogo,
+  mail: EnvelopeSimple,
+  web: Globe,
+  linkedin: LinkedinLogo,
+  automation: Lightning,
+};
+
+function LinkList({ title, links }: { title: string; links: StudioLink[] }) {
+  return (
+    <div>
+      <h3 className="text-sm text-ink-3">{title}</h3>
+      <ul className="mt-3 space-y-2.5">
+        {links.map((l) => {
+          const Icon = linkIcons[l.icon];
+          const external = !l.href.startsWith("mailto:");
+          return (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="group inline-flex items-center gap-2.5 text-ink-2 hover:text-ink"
+                aria-label={`${l.label}, ${l.detail}${external ? ", opens in a new tab" : ""}`}
+              >
+                <Icon size={20} aria-hidden />
+                <span className="underline-offset-4 group-hover:underline">{l.detail}</span>
+                {external ? <ArrowUpRight size={14} aria-hidden className="text-ink-3" /> : null}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 
@@ -175,14 +218,14 @@ export function Footer() {
           <a href={siteUrl} className="inline-flex items-center gap-2 font-display text-2xl underline-offset-4 hover:text-accent-2 hover:underline"><Logo /> {brand.name}</a>
           <p className="mt-2 text-ink-3">{brand.tagline}</p>
           <p className="mt-4 text-ink-2">Wedding websites, made for each guest.</p>
-          <p className="mt-4 flex items-center gap-2 text-ink-2">
-            <InstagramLogo size={20} aria-hidden />
-            {brand.instagram.confirmed ? <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="underline">@{brand.instagram.handle}</a> : <span>Instagram, coming soon</span>}
-          </p>
+          <nav aria-label="Footer" className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-ink-2">
+            <a href="#designs" className="hover:text-ink">Designs</a><a href="#how" className="hover:text-ink">How it works</a><a href="#faq" className="hover:text-ink">FAQ</a>
+          </nav>
         </div>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-2 text-ink-2">
-          <a href="#designs" className="hover:text-ink">Designs</a><a href="#how" className="hover:text-ink">How it works</a><a href="#faq" className="hover:text-ink">FAQ</a>
-        </nav>
+        <div className="grid gap-8 sm:grid-cols-2 md:gap-14">
+          <LinkList title="The studio" links={studioLinks} />
+          <LinkList title="The founder" links={founderLinks} />
+        </div>
       </div>
       <details className="mx-auto mt-10 max-w-[1200px] text-sm text-ink-3">
         <summary>Photo credits</summary>
