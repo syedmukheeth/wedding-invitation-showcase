@@ -8,7 +8,7 @@ import { Logo, Pic, WhatsAppButton } from "./ui";
 export function Nav() {
   const hasWa = !!whatsappLink("x");
   return (
-    <header className="nav-bg fixed inset-x-0 top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md">
+    <header className="nav-bg on-dark fixed inset-x-0 top-0 z-40 border-b border-line bg-night/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:px-8">
         <a href="#top" className="flex items-center gap-2 font-display text-2xl tracking-tight" aria-label={`${brand.name}, home`}>
           <Logo /> {brand.name}
@@ -30,11 +30,11 @@ export function Nav() {
 
 export function Hero() {
   return (
-    <section id="top" className="px-5 pb-16 pt-28 md:px-8 md:pt-32">
+    <section id="top" className="on-dark band-night px-5 pb-20 pt-28 md:px-8 md:pt-32">
       <div className="mx-auto grid max-w-[1200px] items-center gap-10 lg:grid-cols-[1fr_1.05fr]">
         <div>
           <h1 className="font-display text-[clamp(2.5rem,6vw,4.25rem)] leading-[1.04] tracking-tight">
-            Wedding invitations that open like <em>doors.</em>
+            Wedding invitations that open like <em className="text-accent-soft">doors.</em>
           </h1>
           <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-ink-2">
             Cinematic invitation websites for Hindu, Muslim, Christian and Telugu weddings. Delivered in 48 hours.
@@ -153,9 +153,9 @@ export function Faq() {
 
 export function FinalCta() {
   return (
-    <section className="relative isolate overflow-hidden px-5 py-28 md:px-8">
+    <section className="on-dark band-night relative isolate overflow-hidden px-5 py-28 md:px-8">
       <Pic base="/photos/band-jasmine" alt="" w={1600} h={1067} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-60" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-bg/85 to-bg/30" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-night/90 to-night/40" />
       <div className="mx-auto max-w-[1200px]">
         <h2 className="max-w-[16ch] font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.05] tracking-tight">Tell us your wedding date.</h2>
         <p className="mt-4 max-w-[52ch] text-lg text-ink-2">Message us the date, your city and your tradition. We reply with a design and a price.</p>
@@ -212,10 +212,10 @@ function LinkList({ title, links }: { title: string; links: StudioLink[] }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-line px-5 py-14 md:px-8">
+    <footer className="on-dark band-night border-t border-line px-5 py-14 md:px-8">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8 md:flex-row md:justify-between">
         <div>
-          <a href={siteUrl} className="inline-flex items-center gap-2 font-display text-2xl underline-offset-4 hover:text-accent-2 hover:underline"><Logo /> {brand.name}</a>
+          <a href={siteUrl} className="inline-flex items-center gap-2 font-display text-2xl underline-offset-4 hover:text-accent-soft hover:underline"><Logo /> {brand.name}</a>
           <p className="mt-2 text-ink-3">{brand.tagline}</p>
           <p className="mt-4 text-ink-2">Wedding websites, made for each guest.</p>
           <nav aria-label="Footer" className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-ink-2">
@@ -231,7 +231,7 @@ export function Footer() {
         <summary>Photo credits</summary>
         <p className="mt-2 max-w-[70ch]">Photographs from Unsplash: Gunjan Paul (palace), Chirag Saini (arch), Anantha Krishna A (church), Urvi Kotasthane (ikat and pearls), Tahamie Farooqui (jasmine). The demo invites credit their own photographers. Demo couples are fictional.</p>
       </details>
-      <p className="mx-auto mt-6 max-w-[1200px] text-sm text-ink-3">© 2026 <a href={siteUrl} className="text-ink-2 underline underline-offset-4 hover:text-accent-2">{brand.name}</a></p>
+      <p className="mx-auto mt-6 max-w-[1200px] text-sm text-ink-3">© 2026 <a href={siteUrl} className="text-ink-2 underline underline-offset-4 hover:text-accent-soft">{brand.name}</a></p>
     </footer>
   );
 }
