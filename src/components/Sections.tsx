@@ -10,7 +10,7 @@ export function Nav() {
   return (
     <header className="nav-bg on-dark fixed inset-x-0 top-0 z-40 border-b border-line bg-night/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:px-8">
-        <a href="#top" className="flex items-center gap-2 font-display text-2xl tracking-tight" aria-label={`${brand.name}, home`}>
+        <a href="#top" className="flex min-h-11 items-center gap-2 font-display text-2xl tracking-tight" aria-label={`${brand.name}, home`}>
           <Logo /> {brand.name}
         </a>
         <nav className="flex items-center gap-6" aria-label="Main">
@@ -18,9 +18,9 @@ export function Nav() {
           <a href="#how" className="hidden text-sm text-ink-2 hover:text-ink md:block">How it works</a>
           <a href="#faq" className="hidden text-sm text-ink-2 hover:text-ink md:block">FAQ</a>
           {hasWa ? (
-            <WhatsAppButton message={messages.general} className="btn btn-accent !min-h-10 !px-4 !text-sm" />
+            <WhatsAppButton message={messages.general} className="btn btn-accent !min-h-11 !px-4 !text-sm" />
           ) : (
-            <a href="#designs" className="btn btn-accent !min-h-10 !px-4 !text-sm">See the designs</a>
+            <a href="#designs" className="btn btn-accent !min-h-11 !px-4 !text-sm">See the designs</a>
           )}
         </nav>
       </div>
@@ -110,7 +110,7 @@ export function Includes() {
         <h2 id="inc-title" className="font-display text-[clamp(2rem,5vw,3.25rem)] leading-[1.08] tracking-tight">What every invite includes</h2>
         <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.3fr]">
           <div className="reveal overflow-hidden rounded-3xl border border-line bg-bg-2">
-            <Pic base="/previews/royal-palace-night-events" widths={[360, 720]} sizes="(min-width:1024px) 460px, 90vw" alt="The events list of an invite, with time, venue, dress code, directions and an Add to calendar button." w={720} h={1558} className="h-[520px] w-full object-cover object-top" />
+            <Pic base="/previews/royal-palace-night-events" widths={[360, 720]} sizes="(min-width:1024px) 460px, 90vw" alt="One function in an invite, with its time, venue, dress code, and Add to calendar and Directions buttons." w={720} h={1558} className="h-[520px] w-full object-cover object-bottom" />
             <p className="p-6 text-ink-2">Your names, photos and words go into any one of the four designs.</p>
           </div>
           <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
@@ -140,9 +140,9 @@ export function Faq() {
         <h2 id="faq-title" className="font-display text-[clamp(2rem,5vw,3.25rem)] leading-[1.08] tracking-tight">Questions families ask</h2>
         <div className="mt-10 divide-y divide-line border-y border-line">
           {faq.map((f) => (
-            <details key={f.q} className="group py-5">
-              <summary className="flex items-center justify-between gap-6 text-lg font-medium"><span>{f.q}</span><Plus size={22} className="faq-plus shrink-0 text-accent" aria-hidden /></summary>
-              <p className="mt-3 max-w-[64ch] leading-relaxed text-ink-2">{f.a}</p>
+            <details key={f.q} className="group">
+              <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-6 py-5 text-lg font-medium"><span>{f.q}</span><Plus size={22} className="faq-plus shrink-0 text-accent" aria-hidden /></summary>
+              <p className="-mt-2 max-w-[64ch] pb-5 leading-relaxed text-ink-2">{f.a}</p>
             </details>
           ))}
         </div>
@@ -186,7 +186,7 @@ function LinkList({ title, links }: { title: string; links: StudioLink[] }) {
   return (
     <div>
       <h3 className="text-sm text-ink-3">{title}</h3>
-      <ul className="mt-3 space-y-2.5">
+      <ul className="mt-2">
         {links.map((l) => {
           const Icon = linkIcons[l.icon];
           const external = !l.href.startsWith("mailto:");
@@ -195,7 +195,7 @@ function LinkList({ title, links }: { title: string; links: StudioLink[] }) {
               <a
                 href={l.href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="group inline-flex items-center gap-2.5 text-ink-2 hover:text-ink"
+                className="group inline-flex min-h-11 items-center gap-2.5 text-ink-2 hover:text-ink"
                 aria-label={`${l.label}, ${l.detail}${external ? ", opens in a new tab" : ""}`}
               >
                 <Icon size={20} aria-hidden />
@@ -215,11 +215,11 @@ export function Footer() {
     <footer className="on-dark band-night border-t border-line px-5 py-14 md:px-8">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8 md:flex-row md:justify-between">
         <div>
-          <a href={siteUrl} className="inline-flex items-center gap-2 font-display text-2xl underline-offset-4 hover:text-accent-soft hover:underline"><Logo /> {brand.name}</a>
+          <a href={siteUrl} className="inline-flex min-h-11 items-center gap-2 font-display text-2xl underline-offset-4 hover:text-accent-soft hover:underline"><Logo /> {brand.name}</a>
           <p className="mt-2 text-ink-3">{brand.tagline}</p>
           <p className="mt-4 text-ink-2">Wedding websites, made for each guest.</p>
-          <nav aria-label="Footer" className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-ink-2">
-            <a href="#designs" className="hover:text-ink">Designs</a><a href="#how" className="hover:text-ink">How it works</a><a href="#faq" className="hover:text-ink">FAQ</a>
+          <nav aria-label="Footer" className="mt-3 flex flex-wrap gap-x-8 text-ink-2">
+            <a href="#designs" className="inline-flex min-h-11 items-center hover:text-ink">Designs</a><a href="#how" className="inline-flex min-h-11 items-center hover:text-ink">How it works</a><a href="#faq" className="inline-flex min-h-11 items-center hover:text-ink">FAQ</a>
           </nav>
         </div>
         <div className="grid gap-8 sm:grid-cols-2 md:gap-14">
@@ -228,8 +228,8 @@ export function Footer() {
         </div>
       </div>
       <details className="mx-auto mt-10 max-w-[1200px] text-sm text-ink-3">
-        <summary>Photo credits</summary>
-        <p className="mt-2 max-w-[70ch]">Photographs from Unsplash: Gunjan Paul (palace), Chirag Saini (arch), Anantha Krishna A (church), Urvi Kotasthane (ikat and pearls), Tahamie Farooqui (jasmine). The demo invites credit their own photographers. Demo couples are fictional.</p>
+        <summary className="cursor-pointer py-3">Photo credits</summary>
+        <p className="mt-2 max-w-[70ch]">Photographs from Unsplash: Gunjan Paul (palace), Abhishek Verma (Rumi Darwaza), Anantha Krishna A (church), Urvi Kotasthane (ikat and pearls), Tahamie Farooqui (jasmine). The demo invites credit their own photographers. Demo couples are fictional.</p>
       </details>
       <p className="mx-auto mt-6 max-w-[1200px] text-sm text-ink-3">© 2026 <a href={siteUrl} className="text-ink-2 underline underline-offset-4 hover:text-accent-soft">{brand.name}</a></p>
     </footer>

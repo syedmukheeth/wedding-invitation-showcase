@@ -5,7 +5,7 @@ Photographs are used under the [Unsplash License](https://unsplash.com/license).
 | File(s) | Photographer | Source |
 |---|---|---|
 | `panel-palace-night` (City Palace, Udaipur at night) | Gunjan Paul | https://unsplash.com/photos/8qihfta_HHM |
-| `panel-taj-arch` (Taj Mahal at night) | Chirag Saini | https://unsplash.com/photos/taj-mahal--q2qgqVbX-I |
+| `panel-roomi-gate` (Rumi Darwaza, Lucknow) | Abhishek Verma | https://unsplash.com/photos/La4qPmWl5ls |
 | `panel-church` (Our Lady of the Immaculate Conception, Panjim) | Anantha Krishna A | https://unsplash.com/photos/white-and-brown-concrete-building-y6NZHThhLj4 |
 | `panel-ikat-pearls` (ikat silk and pearls) | Urvi Kotasthane | https://unsplash.com/photos/silver-necklace-on-red-textile-GRQTCeP0MqU |
 | `band-jasmine` (jasmine buds) | Tahamie Farooqui | https://unsplash.com/photos/white-jasmine-buds-on-wood-TGzVxmmpyts |

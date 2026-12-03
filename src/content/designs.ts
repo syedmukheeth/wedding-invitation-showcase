@@ -39,8 +39,8 @@ export const designs: Design[] = [
     story:
       "A carved marble jaali opens onto Lucknow by moonlight. The Mehndi, the Nikah with its three acceptances, and the Walima, each told as you scroll.",
     languages: "English and Urdu, music off",
-    openingLabel: "Mughal Moonlight opening: a carved marble jaali dissolves into the Taj Mahal at night.",
-    panel: { tint: "#0e1f19", photo: "taj-arch" },
+    openingLabel: "Mughal Moonlight opening: a carved marble jaali dissolves into the Rumi Darwaza of Lucknow at dusk.",
+    panel: { tint: "#0e1f19", photo: "roomi-gate" },
   },
   {
     slug: "coastal-editorial",

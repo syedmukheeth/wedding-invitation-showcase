@@ -29,9 +29,11 @@ const STILL_WIDTHS = [360, 720];
 const VIDEO_WIDTH = 540;
 const LEAD_IN_MS = 700; // gate on screen before the tap
 const OPENING_MS = 5600; // tap until the hero has settled
+// [name, selector, where it sits]. "events" lines up the bottom of the first function's details sheet (time, venue,
+// dress code, buttons) near the bottom of the screen, so the floating day pill and the next scene stay out of the still.
 const SECTIONS = [
-  ["events", "#events-title"],
-  ["rsvp", "#rsvp"],
+  ["events", ".chapter .chapter-sheet", { bottom: 24 }],
+  ["rsvp", "#rsvp", { top: 56 }],
 ];
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -69,7 +71,16 @@ try {
     await page.screenshot({ path: gatePng });
     console.log("  gate still");
 
-    const frames = await recordOpening(page);
+    let frames = await recordOpening(page);
+    if (frames.length < 10) {
+      // On a cold deploy the tap can land before the page hydrates, so nothing opens. Try once more.
+      console.log("  too few frames, reloading once");
+      await page.reload({ waitUntil: "networkidle" });
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(1800);
+      await page.screenshot({ path: gatePng });
+      frames = await recordOpening(page);
+    }
     console.log(`  ${frames.length} frames`);
     await encodeVideo(frames, raw, path.join(outDir, `${design.slug}-opening.mp4`));
 
@@ -82,16 +93,19 @@ try {
     }
 
     // Section stills (events list, RSVP) for the feature sections of the showcase.
-    for (const [name, selector] of SECTIONS) {
-      const found = await page.evaluate((sel) => {
+    for (const [name, selector, at] of SECTIONS) {
+      const found = await page.evaluate(([sel, spot]) => {
         const el = document.querySelector(sel);
         if (!el) return false;
-        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 56, behavior: "instant" });
+        const r = el.getBoundingClientRect();
+        const top = spot.bottom != null ? r.bottom + window.scrollY - (window.innerHeight - spot.bottom) : r.top + window.scrollY - spot.top;
+        window.scrollTo({ top, behavior: "instant" });
         return true;
-      }, selector);
-      if (!found) continue;
+      }, [selector, at]);
+      if (!found) throw new Error(`${design.slug}: "${selector}" not found, so the ${name} still would be stale`);
       await page.mouse.wheel(0, 1); // wakes the smooth scroller so scroll-triggered reveals run
-      await page.waitForTimeout(2200);
+      // Jumping past a scene can fire its petal burst; burst petals are gone after about 4 seconds.
+      await page.waitForTimeout(4200);
       const file = path.join(raw, `${name}.png`);
       await page.screenshot({ path: file });
       await writeStills(file, `${design.slug}-${name}`);
